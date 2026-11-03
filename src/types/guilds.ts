@@ -5,7 +5,7 @@ import { PresenceSchema } from './presences';
 import { UserSchema } from './users';
 
 export const VoiceStateSchema = z.looseObject({
-  guild_id: z.string().optional(),
+  guild_id: z.string().nullable(),
   channel_id: z.string().nullable(),
   user_id: z.string(),
   session_id: z.string(),
@@ -39,7 +39,7 @@ export const EmojiSchema = z.object({
 });
 
 export const MemberSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   user: UserSchema,
   avatar: z.string().nullish(),
   roles: z.array(z.coerce.string()),

@@ -36,7 +36,7 @@ const MemberListItem = ({
     );
     const avatarUrl =
       member.avatar || member.user.avatar
-        ? `${cdnUrl ?? ''}/avatars/${member.id}/${member.user.avatar ?? ''}.png`
+        ? `${cdnUrl ?? ''}/avatars/${member.id ?? member.user.id}/${member.user.avatar ?? ''}.png`
         : defaultAvatarUrl; //This needs to not be hard coded ASAP.
 
     return (
@@ -73,7 +73,7 @@ const MemberListItem = ({
         <div
           className='button'
           onClick={() => {
-            void navigator.clipboard.writeText(member.id);
+            void navigator.clipboard.writeText(member.id ?? member.user.id);
           }}
         >
           Copy ID
